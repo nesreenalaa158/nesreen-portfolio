@@ -27,6 +27,7 @@
   --slate:#3A555C;
   --terracotta:#B4552D;
   --terracotta-ink:#96431F;
+  --wash:#EAD8C9;
   --rule:rgba(16,35,28,.16);
   --rule2:rgba(16,35,28,.30);
   --measure:62ch;
@@ -55,7 +56,7 @@ a:hover{color:var(--ink);border-bottom-color:var(--brass)}
 p+p.lede{margin-top:18px}
 
 /* header */
-header.site{border-bottom:1px solid var(--rule2)}
+header.site{border-bottom:1px solid var(--rule2);position:sticky;top:0;z-index:60;background:rgba(243,237,226,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 0 22px}
 .logo{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--ink);border:0}
 .logo:hover{border:0;color:var(--ink)}
@@ -88,7 +89,7 @@ h1 span{display:block}
 .bcell .n{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#AFC3B6;margin-top:10px}
 
 /* sections */
-section{padding:96px 0 0;scroll-margin-top:24px}
+section{padding:96px 0 0;scroll-margin-top:78px}
 .shead{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:26px;padding-bottom:16px}
 .shead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(1)}
 .js .shead::after{transform:scaleX(0);transition:transform .95s cubic-bezier(.22,.61,.36,1)}
@@ -207,30 +208,58 @@ footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
   .foot{flex-direction:column;gap:8px}
 }
 
-/* ---- skills strip ---- */
-.skills{background:var(--paper2);border-bottom:1px solid var(--rule)}
-.skillsin{max-width:1180px;margin:0 auto;padding:40px 56px 46px}
-.srow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:26px}
+/* ---- about + skills band ---- */
+.washband{background:var(--wash);border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.washband #about{padding:88px 0 0;scroll-margin-top:78px}
+.skills{margin-top:56px}
+.skillsin{padding:0 0 84px}
+.srow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule2);padding-bottom:14px;margin-bottom:26px}
 .srow .l{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:500}
 .srow .r{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink)}
 .sgrid{display:grid;grid-template-columns:1fr 1fr 1fr}
-.scol{padding:0 34px;border-right:1px solid var(--rule)}
+.scol{padding:0 34px;border-right:1px solid var(--rule2)}
 .scol:first-child{padding-left:0}
 .scol:last-child{border-right:0;padding-right:0}
 .scol .sk{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);font-weight:500;margin-bottom:14px}
 .scol .si{font-family:var(--sans);font-size:17px;line-height:1.8;color:var(--ink2)}
 @media (max-width:980px){
-  .skillsin{padding:34px 36px 38px}
+  .washband #about{padding-top:64px}
+  .skillsin{padding-bottom:64px}
   .sgrid{grid-template-columns:1fr 1fr;row-gap:26px}
   .scol{padding:0 26px}
   .scol:nth-child(2){border-right:0;padding-right:0}
   .scol:nth-child(3){padding-left:0}
 }
 @media (max-width:700px){
-  .skillsin{padding:30px 22px 34px}
+  .washband #about{padding-top:52px}
+  .skillsin{padding-bottom:52px}
   .srow{flex-direction:column;row-gap:8px}
   .sgrid{grid-template-columns:1fr;row-gap:22px}
   .scol{padding:0;border-right:0}
+}
+
+/* ---- motion & interaction ---- */
+.js :is(.about .lede,.edu,.certs,.scol,.train>div,.contact>div){opacity:0;transform:translateY(12px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+.js :is(.about .lede,.edu,.certs,.scol,.train>div,.contact>div).in{opacity:1;transform:none}
+.js .about .lede:nth-of-type(2){--d:.09s}
+.js .about .lede:nth-of-type(3){--d:.18s}
+.js .scol:nth-child(2){--d:.09s}
+.js .scol:nth-child(3){--d:.18s}
+.js .train>div:nth-child(2){--d:.12s}
+.js .contact>div:nth-child(2){--d:.1s}
+header.site{transition:box-shadow .35s ease}
+header.site.scrolled{box-shadow:0 12px 28px -24px rgba(16,35,28,.6)}
+nav.top a{transition:color .2s ease,border-color .2s ease}
+nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
+.certs li{transition:background .25s ease}
+.certs li:hover{background:rgba(180,85,45,.06)}
+.certs li:hover span:last-child{color:var(--brass-ink)}
+.stampwrap .stamp{transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.stampwrap:hover .stamp{transform:rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){
+  .js :is(.about .lede,.edu,.certs,.scol,.train>div,.contact>div){opacity:1;transform:none;transition:none}
+  header.site,.stampwrap .stamp,.certs li{transition:none}
+  .stampwrap:hover .stamp{transform:rotate(-8deg)}
 }
 </style>
 </head>
@@ -240,9 +269,9 @@ footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
     <div class="hdr">
       <a class="logo" href="#top">N. Alaa</a>
       <nav class="top" aria-label="Sections">
+        <a href="#about">About</a>
         <a href="#work">Work</a>
         <a href="#training">Training</a>
-        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -306,26 +335,63 @@ footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
     </div>
   </div>
 
-  
-  <div class="skills">
-    <div class="skillsin">
-      <div class="srow"><span class="l">Skills</span><span class="r">Used in the work above</span></div>
-      <div class="sgrid">
-        <div class="scol">
-          <div class="sk">Accounting</div>
-          <div class="si">Journal entries<br>General ledger<br>Trial balance<br>Month-end close</div>
+  <div class="washband">
+    <div class="wrap">
+      <section id="about" class="wrap">
+          <div class="shead">
+            <h2>About</h2>
+          </div>
+          <div class="about">
+            <div>
+              <p class="lede" style="margin-top:26px">I studied accounting at Zagazig University, English section, and graduated in 2026 with honors. The degree taught me how a set of statements fits together. The data work taught me to test whether the numbers underneath them are any good.</p>
+              <p class="lede">Nine months in the Digital Egypt Pioneers data analysis track took me from cleaning a raw file to a dashboard someone can use. I am now on the applied AI track at Digital Egypt Builders, and I want to work where the two meet: accounting that can explain itself with data.</p>
+              <p class="lede">Alongside my studies I worked part time in inventory and cash control at an optical retailer, reconciling daily cash and auditing stock. For two years I also volunteered with Youth Leading Youth, training members and running events.</p>
+            </div>
+            <div>
+              <h3>Education</h3>
+              <div class="edu">
+                <div class="line"><span>B.Com. in Accounting, English Section<br>Zagazig University</span><span class="yr">2022-2026</span></div>
+                <div class="line"><span>Graduated Excellent with Honors</span><span class="yr">2026</span></div>
+              </div>
+              <h3>Certificates</h3>
+              <ul class="certs">
+                <li><span>Fundamentals of Accounting</span><span>OpenLearn, 8 hrs</span></li>
+                <li><span>Excel, Beginner to Advanced</span><span>Udemy, 14.5 hrs</span></li>
+                <li><span>AI Career Essentials</span><span>ALX, 2024</span></li>
+                <li><span>Data Analysis</span><span>Digital Egypt Pioneers</span></li>
+                <li><span>Financial Literacy Program for Youth</span><span>Central Bank of Egypt</span></li>
+                <li><span>Future Employee for the Digital Era</span><span>CIB</span></li>
+                <li><span>Data Fundamentals</span><span>IBM SkillsBuild</span></li>
+                <li><span>Training of Trainers (TOT)</span><span>YLY, 25 hrs</span></li>
+                <li><span>Business English</span><span>AUC, 30 hrs</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div class="skills">
+          <div class="skillsin">
+            <div class="srow"><span class="l">Skills</span><span class="r">Used in the work below</span></div>
+            <div class="sgrid">
+              <div class="scol">
+                <div class="sk">Accounting</div>
+                <div class="si">Journal entries<br>General ledger<br>Trial balance<br>Month-end close</div>
+              </div>
+              <div class="scol">
+                <div class="sk">Reporting</div>
+                <div class="si">Financial statements<br>Cost of goods sold<br>Inventory<br>Bank reconciliation</div>
+              </div>
+              <div class="scol">
+                <div class="sk">Tools</div>
+                <div class="si">Excel, advanced<br>Power BI<br>Power Query and DAX<br>Data cleaning</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="scol">
-          <div class="sk">Reporting</div>
-          <div class="si">Financial statements<br>Cost of goods sold<br>Inventory<br>Bank reconciliation</div>
-        </div>
-        <div class="scol">
-          <div class="sk">Tools</div>
-          <div class="si">Excel, advanced<br>Power BI<br>Power Query and DAX<br>Data cleaning</div>
-        </div>
-      </div>
     </div>
   </div>
+
+  
 
   <section id="work" class="wrap">
     <div class="shead reveal">
@@ -482,38 +548,7 @@ footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
     </div>
   </section>
 
-  <section id="about" class="wrap">
-    <div class="shead">
-      <h2>About</h2>
-      <span class="lbl">Sharqia, Egypt</span>
-    </div>
-    <div class="about">
-      <div>
-        <p class="lede" style="margin-top:26px">I studied accounting at Zagazig University, English section, and graduated in 2026 with honors. The degree taught me how a set of statements fits together. The data work taught me to test whether the numbers underneath them are any good.</p>
-        <p class="lede">Nine months in the Digital Egypt Pioneers data analysis track took me from cleaning a raw file to a dashboard someone can use. I am now on the applied AI track at Digital Egypt Builders, and I want to work where the two meet: accounting that can explain itself with data.</p>
-        <p class="lede">Alongside my studies I worked part time in inventory and cash control at an optical retailer, reconciling daily cash and auditing stock. For two years I also volunteered with Youth Leading Youth, training members and running events.</p>
-      </div>
-      <div>
-        <h3>Education</h3>
-        <div class="edu">
-          <div class="line"><span>B.Com. in Accounting, English Section<br>Zagazig University</span><span class="yr">2022-2026</span></div>
-          <div class="line"><span>Graduated Excellent with Honors</span><span class="yr">2026</span></div>
-        </div>
-        <h3>Certificates</h3>
-        <ul class="certs">
-          <li><span>Fundamentals of Accounting</span><span>OpenLearn, 8 hrs</span></li>
-          <li><span>Excel, Beginner to Advanced</span><span>Udemy, 14.5 hrs</span></li>
-          <li><span>AI Career Essentials</span><span>ALX, 2024</span></li>
-          <li><span>Data Analysis</span><span>Digital Egypt Pioneers</span></li>
-          <li><span>Financial Literacy Program for Youth</span><span>Central Bank of Egypt</span></li>
-          <li><span>Future Employee for the Digital Era</span><span>CIB</span></li>
-          <li><span>Data Fundamentals</span><span>IBM SkillsBuild</span></li>
-          <li><span>Training of Trainers (TOT)</span><span>YLY, 25 hrs</span></li>
-          <li><span>Business English</span><span>AUC, 30 hrs</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+  
 
   <section id="contact" class="wrap">
     <div class="shead">
@@ -541,7 +576,7 @@ footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
   <div class="wrap">
     <div class="foot">
       <span>&copy; 2026 Nesreen Alaa</span>
-      <span>nesreenalaa158@gmail.com &middot; Sharqia, Egypt</span>
+      <span>nesreenalaa158@gmail.com</span>
     </div>
   </div>
 </footer>
@@ -636,6 +671,51 @@ footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
     }, { threshold: 0.3 });
     bandObserver.observe(band);
   }
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sel = ".about .lede,.edu,.certs,.scol,.train>div,.contact>div";
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  var header = document.querySelector("header.site");
+  var links = [].slice.call(document.querySelectorAll("nav.top a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if (header) { header.classList.toggle("scrolled", y > 24); }
+    var idx = -1;
+    for (var i = 0; i < sections.length; i++) {
+      var s = sections[i];
+      if (s && s.getBoundingClientRect().top <= 150) { idx = i; }
+    }
+    links.forEach(function (a, i) { a.classList.toggle("active", i === idx); });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive: true });
+  onScroll();
+
+  setTimeout(function () {
+    els.forEach(function (el) { el.classList.add("in"); });
+  }, 2500);
 })();
 </script>
 </body>
