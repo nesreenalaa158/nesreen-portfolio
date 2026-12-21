@@ -1,0 +1,677 @@
+# How to put this site live
+
+This folder is the whole site. `index.html` holds the layout, styles and script in one file, and `assets/` holds the images.
+
+## 1. Get the files into your GitHub repo
+
+The repo already deploys to https://nesreen-portfolio.vercel.app, so you only need to replace what is in it.
+
+1. Open your repo on GitHub and go to the main branch.
+2. Delete the old files at the top level: `index.html`, `project1.jpg` to `project5.jpg`, and the old resume PDF.
+3. Upload everything from this folder: `index.html`, `Nesreen-Alaa-CV.pdf`, `README-deploy.md`, and the `assets` folder with its contents. You can drag the files straight into the GitHub page.
+4. Commit the changes.
+
+Vercel picks up the commit and rebuilds in about a minute. Open https://nesreen-portfolio.vercel.app and hard refresh (Ctrl + Shift + R) to see the new page.
+
+## 2. Check it worked
+
+- The page should start with the big "Nesreen Alaa" name and a green band with four numbers.
+- The CV button at the bottom should download the PDF.
+- Open it on your phone too.
+
+## 3. Changing things later
+
+**Text.** Every sentence is in `index.html`. Use Ctrl + F in any text editor, find the sentence, change it, save, and upload the file again.
+
+**Images.** Each image sits in `assets/`. To replace one, upload a new file with the exact same name, for example `assets/ecommerce-revenue-returns.jpg`. The page keeps the same size and frame.
+
+**The CV.** Replace `Nesreen-Alaa-CV.pdf` with a newer PDF, keeping the same file name.
+
+## Notes
+
+- The fonts (Fraunces, Inter, IBM Plex Mono) load from Google Fonts, so the page needs an internet connection to look right. Without it, the text falls back to Georgia and the system font, which still reads fine.
+- The preview screenshots in `preview/` are only for reference. You do not need to upload that folder.
+- Nothing else is required: no build step, no npm, no framework.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nesreen Alaa | Accountant and Data Analyst</title>
+<meta name="description" content="Accounting graduate working across finance and data analytics. Power BI dashboards, financial reporting, and a full monthly accounting cycle worked by hand in Excel.">
+<meta name="author" content="Nesreen Alaa">
+<meta property="og:title" content="Nesreen Alaa | Accountant and Data Analyst">
+<meta property="og:description" content="I keep the books, then build the model that reads them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --paper:#F3EDE2;
+  --paper2:#EDE5D7;
+  --ink:#10231C;
+  --ink2:#3D4741;
+  --ink3:#46514A;
+  --cream:#EFE7D8;
+  --brass:#9A7A4A;
+  --brass-ink:#6E5329;
+  --slate:#3A555C;
+  --terracotta:#B4552D;
+  --terracotta-ink:#96431F;
+  --rule:rgba(16,35,28,.16);
+  --rule2:rgba(16,35,28,.30);
+  --measure:62ch;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.75;font-weight:400;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block;height:auto}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:400}
+a{color:var(--slate);text-decoration:none;border-bottom:1px solid rgba(58,85,92,.35);transition:border-color .2s ease,color .2s ease}
+a:hover{color:var(--ink);border-bottom-color:var(--brass)}
+:focus-visible{outline:2px solid var(--brass-ink);outline-offset:3px}
+::selection{background:rgba(154,122,74,.28)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:56px;padding-right:56px}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);font-weight:500}
+.measure{max-width:var(--measure)}
+.lede{font-size:17px;line-height:1.75;color:var(--ink2);max-width:var(--measure);margin-top:26px}
+p+p.lede{margin-top:18px}
+
+/* header */
+header.site{border-bottom:1px solid var(--rule2)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:26px 0 22px}
+.logo{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--ink);border:0}
+.logo:hover{border:0;color:var(--ink)}
+nav.top{display:flex;gap:34px}
+nav.top a{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);border:0;border-bottom:1px solid transparent;padding-bottom:3px}
+nav.top a:hover{color:var(--ink);border-bottom-color:var(--brass)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.32fr .92fr;gap:64px;padding:78px 0 66px;align-items:start}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(3.3rem,8.4vw,6.5rem);line-height:.92;letter-spacing:-.028em;margin-top:22px;color:var(--ink)}
+h1 span{display:block}
+.tagline{font-family:var(--serif);font-weight:400;font-size:clamp(1.32rem,2.1vw,1.62rem);line-height:1.45;margin-top:28px;max-width:17em;color:var(--ink)}
+.lead{font-size:17px;line-height:1.75;color:var(--ink2);margin-top:22px;max-width:var(--measure)}
+.heroside{display:flex;flex-direction:column;align-items:flex-end}
+.stampwrap{display:flex;justify-content:flex-end;margin:4px 0 40px}
+.stamp{width:168px;height:168px;transform:rotate(-8deg);opacity:.94}
+.now{width:100%;border-top:1px solid var(--rule2)}
+.nrow{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.nrow .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);font-weight:500}
+.nrow .v{font-size:17px;line-height:1.6;color:var(--ink2)}
+
+/* band */
+.band{background:var(--ink);color:var(--cream);margin-top:8px}
+.bandin{max-width:1180px;margin:0 auto;padding:56px 56px 60px;display:grid;grid-template-columns:repeat(4,1fr)}
+.bcell{padding:0 30px;border-right:1px solid rgba(239,231,216,.18)}
+.bcell:first-child{padding-left:0}
+.bcell:last-child{border-right:0;padding-right:0}
+.bcell .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#CBAE84;font-weight:500}
+.bcell .v{font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.9rem);font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.06;margin-top:12px;color:var(--cream);display:block}
+.bcell .n{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#AFC3B6;margin-top:10px}
+
+/* sections */
+section{padding:96px 0 0;scroll-margin-top:24px}
+.shead{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:26px;padding-bottom:16px}
+.shead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform-origin:left;transform:scaleX(1)}
+.js .shead::after{transform:scaleX(0);transition:transform .95s cubic-bezier(.22,.61,.36,1)}
+.js .shead.in::after{transform:scaleX(1)}
+.shead h2{font-family:var(--serif);font-size:clamp(1.95rem,3.7vw,2.9rem);letter-spacing:-.015em;line-height:1.1}
+
+/* case studies */
+.cs{display:grid;grid-template-columns:58px 1fr;border-bottom:1px solid var(--rule)}
+.cs .gutter{border-right:1px solid var(--rule);padding-top:36px}
+.cs .gutter span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--brass-ink);display:block;padding-left:4px}
+.cs .body{padding:34px 0 48px 36px}
+.cs h3{font-family:var(--serif);font-size:clamp(1.65rem,2.8vw,2.3rem);letter-spacing:-.018em;line-height:1.14}
+.cs .meta{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:500}
+.rows{margin:26px 0 0;max-width:var(--measure)}
+.rows .r{display:grid;grid-template-columns:26px 1fr;gap:16px;padding:15px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.75;color:var(--ink2)}
+.rows .r b{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--brass-ink);padding-top:7px}
+.rows .r strong{color:var(--ink);font-weight:600}
+
+/* image mounts */
+.mount{margin:34px 0 0;max-width:1000px;background:var(--paper2);border:1px solid var(--rule2);padding:12px}
+.mount .frame{border:1px solid var(--rule);background:var(--paper2);overflow:hidden}
+.mount .frame img{width:100%}
+.mount figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink2);padding:12px 2px 2px;line-height:1.6}
+
+/* DEPI cards */
+.cards{display:grid;grid-template-columns:1fr;margin-top:36px;border-bottom:1px solid var(--rule)}
+.dcard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:52px;align-items:start;padding:34px 0 40px;border-top:1px solid var(--rule)}
+.dthumb{background:var(--paper2);border:1px solid var(--rule2);padding:9px;margin:0}
+.dthumb img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+.dcard .num{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--brass-ink)}
+.dcard h3{font-family:var(--serif);font-size:1.45rem;font-weight:500;line-height:1.26;margin-top:12px;letter-spacing:-.01em}
+.dcard .meta{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-top:10px;font-weight:500}
+.dcard p{font-size:17px;line-height:1.75;color:var(--ink2);margin-top:14px}
+.dcard .m{margin-top:20px;border-top:1px solid var(--rule);padding-top:4px}
+.dcard .mrow{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.dcard .mrow:last-child{border-bottom:0}
+.dcard .mk{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink3)}
+.dcard .mv{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cards-note{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink3);margin-top:18px}
+
+/* training */
+.train{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;margin-top:36px;align-items:start}
+.panel{border:1px solid var(--rule2);background:linear-gradient(180deg,#F7F2E9,#EFE8DA)}
+.phead{padding:16px 22px;border-bottom:1px solid var(--rule2);display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.phead .lbl{color:var(--ink)}
+.phead .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--brass-ink);text-transform:uppercase}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 22px;border-bottom:1px solid var(--rule)}
+.prow:last-child{border-bottom:0}
+.prow .pk{font-size:15px;line-height:1.5;color:var(--ink2)}
+.prow .pv{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pfoot{padding:14px 22px;border-top:1px solid var(--rule2);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink3);line-height:1.6}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;margin-top:36px;align-items:start}
+.about h3{font-family:var(--serif);font-size:1.15rem;font-weight:500;letter-spacing:.01em;margin-top:34px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.about h3:first-child{margin-top:0}
+.edu .line{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.6;color:var(--ink2)}
+.edu .line .yr{font-family:var(--mono);font-size:13px;color:var(--brass-ink);white-space:nowrap}
+.certs{list-style:none;padding:0;margin:0}
+.certs li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.6;color:var(--ink2)}
+.certs li span:last-child{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink3);text-align:right;white-space:nowrap;padding-top:5px}
+
+/* contact */
+#contact .shead::after{background:var(--terracotta);height:2px}
+.contact{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;margin-top:38px;align-items:start}
+.contact h3{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.02em;color:var(--terracotta-ink)}
+.crow{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;padding:16px 0;border-top:1px solid var(--rule)}
+.crow .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);font-weight:500}
+.crow .v{font-size:17px;line-height:1.6;color:var(--ink2);word-break:break-word}
+.crow .v a{font-size:17px}
+.btn{display:inline-block;margin-top:30px;background:var(--terracotta-ink);color:var(--cream);font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:16px 26px;border:1px solid var(--terracotta-ink);transition:background .2s ease,color .2s ease}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+
+/* footer */
+footer.site{border-top:1px solid var(--ink);margin-top:96px;padding:26px 0 64px}
+.foot{display:flex;justify-content:space-between;gap:24px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink3)}
+
+/* motion */
+.js .reveal{opacity:0;transform:translateY(14px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal,.js .reveal.in{opacity:1;transform:none;transition:none}
+  .js .shead::after,.js .shead.in::after{transform:scaleX(1);transition:none}
+}
+
+/* responsive */
+@media (max-width:980px){
+  .wrap{padding-left:36px;padding-right:36px}
+  .bandin{padding:48px 36px 52px}
+  .hero{grid-template-columns:1fr;gap:48px;padding:60px 0 52px}
+  .heroside{align-items:flex-start}
+  .stampwrap{justify-content:flex-start;margin:0 0 32px}
+  .dcard{grid-template-columns:1fr;gap:24px;padding:30px 0 34px}
+  .train,.about,.contact{grid-template-columns:1fr;gap:44px}
+  .cs .body{padding-right:0}
+}
+@media (max-width:700px){
+  .cs{grid-template-columns:1fr}
+  .cs .gutter{border-right:0;padding:28px 0 0}
+  .cs .body{padding:10px 0 40px 0}
+  .mount{padding:9px}
+  .shead{flex-direction:column;gap:8px}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding-left:22px;padding-right:22px}
+  .hdr{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 0 18px}
+  nav.top{gap:20px}
+  .bandin{grid-template-columns:1fr 1fr;padding:40px 22px 44px;row-gap:36px}
+  .bcell{border-right:1px solid rgba(239,231,216,.18);padding:0 18px 0 0}
+  .bcell:nth-child(even){border-right:0;padding:0 0 0 18px}
+  section{padding:72px 0 0}
+  .nrow,.crow{grid-template-columns:88px 1fr;gap:14px}
+  .stamp{width:132px;height:132px}
+  .foot{flex-direction:column;gap:8px}
+}
+
+/* ---- skills strip ---- */
+.skills{background:var(--paper2);border-bottom:1px solid var(--rule)}
+.skillsin{max-width:1180px;margin:0 auto;padding:40px 56px 46px}
+.srow{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:26px}
+.srow .l{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:500}
+.srow .r{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr}
+.scol{padding:0 34px;border-right:1px solid var(--rule)}
+.scol:first-child{padding-left:0}
+.scol:last-child{border-right:0;padding-right:0}
+.scol .sk{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);font-weight:500;margin-bottom:14px}
+.scol .si{font-family:var(--sans);font-size:17px;line-height:1.8;color:var(--ink2)}
+@media (max-width:980px){
+  .skillsin{padding:34px 36px 38px}
+  .sgrid{grid-template-columns:1fr 1fr;row-gap:26px}
+  .scol{padding:0 26px}
+  .scol:nth-child(2){border-right:0;padding-right:0}
+  .scol:nth-child(3){padding-left:0}
+}
+@media (max-width:700px){
+  .skillsin{padding:30px 22px 34px}
+  .srow{flex-direction:column;row-gap:8px}
+  .sgrid{grid-template-columns:1fr;row-gap:22px}
+  .scol{padding:0;border-right:0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="hdr">
+      <a class="logo" href="#top">N. Alaa</a>
+      <nav class="top" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#training">Training</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap" style="padding-top:78px">
+    <div>
+      <div class="lbl">Accounting &middot; Data &middot; Analytics</div>
+      <h1><span>Nesreen</span><span>Alaa</span></h1>
+      <p class="tagline">I keep the books, then build the model that reads them.</p>
+      <p class="lead">Accounting graduate, B.Com with Excellent and Honors. I work across finance and data analytics, and I like the part where a number has to be defended.</p>
+    </div>
+    <div class="heroside">
+      <div class="stampwrap">
+        <svg class="stamp" viewBox="0 0 200 200" role="presentation" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="stampArc" d="M34,100 A66,66 0 0 1 166,100" fill="none"/>
+          </defs>
+          <circle cx="100" cy="100" r="94" fill="none" stroke="#9A7A4A" stroke-width="1.6"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#9A7A4A" stroke-width=".8" stroke-dasharray="2 4"/>
+          <text font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="2.4" fill="#9A7A4A">
+            <textPath href="#stampArc" startOffset="50%" text-anchor="middle">NESREEN ALAA &middot; SHARQIA</textPath>
+          </text>
+          <text x="100" y="112" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="42" fill="#10231C">NA</text>
+          <text x="100" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2.2" fill="#9A7A4A">EST. 2026</text>
+        </svg>
+      </div>
+      <div class="now">
+        <div class="nrow"><span class="k">Currently</span><span class="v">Applied AI track, Digital Egypt Builders</span></div>
+        <div class="nrow"><span class="k">Open to</span><span class="v">Junior accounting and finance roles, Cairo or Sharqia</span></div>
+        <div class="nrow"><span class="k">Based in</span><span class="v">Sharqia, Egypt. Ready to relocate.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="bandin">
+      <div class="bcell">
+        <div class="k">Transactions reconciled</div>
+        <span class="v" data-count="31500" data-decimals="0" data-suffix="" data-pad="0">31,500</span>
+        <div class="n">789 customer accounts</div>
+      </div>
+      <div class="bcell">
+        <div class="k">Dashboards built</div>
+        <span class="v" data-count="6" data-decimals="0" data-suffix="" data-pad="2">06</span>
+        <div class="n">3 self-directed</div>
+      </div>
+      <div class="bcell">
+        <div class="k">Revenue analysed</div>
+        <span class="v" data-count="1.93" data-decimals="2" data-prefix="$" data-suffix="M">$1.93M</span>
+        <div class="n">247.96K profit</div>
+      </div>
+      <div class="bcell">
+        <div class="k">Order records analysed</div>
+        <span class="v" data-count="121" data-decimals="0" data-suffix="K" data-pad="0">121K</span>
+        <div class="n">across 31K orders</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="skills">
+    <div class="skillsin">
+      <div class="srow"><span class="l">Skills</span><span class="r">Used in the work above</span></div>
+      <div class="sgrid">
+        <div class="scol">
+          <div class="sk">Accounting</div>
+          <div class="si">Journal entries<br>General ledger<br>Trial balance<br>Month-end close</div>
+        </div>
+        <div class="scol">
+          <div class="sk">Reporting</div>
+          <div class="si">Financial statements<br>Cost of goods sold<br>Inventory<br>Bank reconciliation</div>
+        </div>
+        <div class="scol">
+          <div class="sk">Tools</div>
+          <div class="si">Excel, advanced<br>Power BI<br>Power Query and DAX<br>Data cleaning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="work" class="wrap">
+    <div class="shead reveal">
+      <h2>Selected work</h2>
+      <span class="lbl">Self-directed</span>
+    </div>
+    <p class="lede">Three projects I built after the Digital Egypt Pioneers track, each one from raw data to a finished report. I set the question, cleaned the data, wrote the measures, and decided what the numbers were telling me.</p>
+
+    <article class="cs reveal">
+      <div class="gutter"><span>01</span></div>
+      <div class="body">
+        <h3>E-commerce Sales &amp; Returns</h3>
+        <div class="meta">Power BI &middot; Power Query &middot; DAX</div>
+        <div class="rows">
+          <div class="r"><b>1</b><span>Cleaned a full year of order data: <strong>2.71M net revenue</strong>, about 25K orders.</span></div>
+          <div class="r"><b>2</b><span>Built a three-page report on revenue, returns and customer behaviour.</span></div>
+          <div class="r"><b>3</b><span>Found revenue concentrated in one month, and discounts at <strong>5.46%</strong> against returns at <strong>8.09%</strong>.</span></div>
+          <div class="r"><b>4</b><span>Recommended planning stock and staffing around the peak month, and testing whether returns would fall before relying further on discounting.</span></div>
+        </div>
+        <figure class="mount">
+          <div class="frame"><img src="assets/ecommerce-performance-summary.jpg" alt="Power BI performance summary page for the e-commerce report, showing net revenue, orders and returns at a glance." loading="lazy" decoding="async" width="1102" height="622"></div>
+          <figcaption>Report page: performance summary</figcaption>
+        </figure>
+        <figure class="mount">
+          <div class="frame"><img src="assets/ecommerce-revenue-returns.jpg" alt="Revenue and returns page, with monthly revenue trend and return rate by month." loading="lazy" decoding="async" width="1109" height="622"></div>
+          <figcaption>Report page: revenue and returns</figcaption>
+        </figure>
+        <figure class="mount">
+          <div class="frame"><img src="assets/ecommerce-customer-orders.jpg" alt="Customer and orders page, with order distribution and customer behaviour breakdown." loading="lazy" decoding="async" width="1114" height="624"></div>
+          <figcaption>Report page: customer and orders</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="cs reveal">
+      <div class="gutter"><span>02</span></div>
+      <div class="body">
+        <h3>Apocalypse Prep Store</h3>
+        <div class="meta">Power BI &middot; Power Query &middot; DAX</div>
+        <div class="rows">
+          <div class="r"><b>1</b><span>Cleaned the sales data and wrote the measures, then designed the report in a dark theme to match the brand.</span></div>
+          <div class="r"><b>2</b><span><strong>87.95K revenue</strong>, 74 orders, <strong>49.14% profit margin</strong>.</span></div>
+          <div class="r"><b>3</b><span>Found the margin was high but carried by a small number of large orders from a small number of customers, while most of the catalogue moved very little.</span></div>
+          <div class="r"><b>4</b><span>Flagged customer concentration as the main risk, and recommended tracking the top five customers' share of revenue and giving slower items a deliberate route to market.</span></div>
+        </div>
+        <figure class="mount">
+          <div class="frame"><img src="assets/apocalypse-prep-store.jpg" alt="Apocalypse Prep Store dashboard in a dark theme: revenue, profit, order size split, revenue trend and top products." loading="lazy" decoding="async" width="921" height="517"></div>
+          <figcaption>Executive sales and performance dashboard, built dark to match the brand</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="cs reveal">
+      <div class="gutter"><span>03</span></div>
+      <div class="body">
+        <h3>The Sleep Crisis</h3>
+        <div class="meta">Power BI &middot; Power Query &middot; DAX</div>
+        <div class="rows">
+          <div class="r"><b>1</b><span>Cleaned a behavioural dataset of <strong>8,252 users</strong> covering sleep hours, screen time and caffeine intake.</span></div>
+          <div class="r"><b>2</b><span>Built a single-page report on what drives fatigue: screen time by generation, blue-light filter use, and the effect of caffeine on sleep latency.</span></div>
+          <div class="r"><b>3</b><span>Average sleep sat at <strong>6.27 hours</strong> against <strong>59 minutes</strong> of daily screen time. <strong>15%</strong> of users scored high on the fatigue index, and only <strong>46.8%</strong> used a blue-light filter.</span></div>
+          <div class="r"><b>4</b><span>Took a health dataset through the same method as the business ones, which was the point: the workflow holds whatever the data is about.</span></div>
+        </div>
+        <figure class="mount">
+          <div class="frame"><img src="assets/sleep-crisis.jpg" alt="The Sleep Crisis report page, showing average sleep hours, screen time by generation, fatigue index and blue-light filter use." loading="lazy" decoding="async" width="1027" height="566"></div>
+          <figcaption>Single-page report on sleep hours, screen time and caffeine</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section id="depi" class="wrap">
+    <div class="shead">
+      <h2>Digital Egypt Pioneers</h2>
+      <span class="lbl">Data analysis track</span>
+    </div>
+    <p class="lede">Dashboards built during the Digital Egypt Pioneers track, on set datasets with instructor briefs. Smaller in scope than the work above, and where I learned the tooling.</p>
+
+    <div class="cards">
+      <article class="dcard reveal">
+        <div class="dthumb"><img loading="lazy" src="assets/sales-and-profit.jpg" alt="Sales and Profit dashboard: customer and product counts, sales by category and year, sales by state map, top customers." loading="lazy" decoding="async" width="981" height="545"></div>
+        <div class="dinfo">
+        <div class="num">01</div>
+        <h3>Sales &amp; Profit Performance Dashboard</h3>
+        <div class="meta">Power BI &middot; Power Query &middot; DAX</div>
+        <p>Four years of US retail: category split, state map, top customers, and a drill-through product table.</p>
+        <div class="m">
+          <div class="mrow"><span class="mk">Sales</span><span class="mv">1.93M</span></div>
+          <div class="mrow"><span class="mk">Profit</span><span class="mv">247.96K</span></div>
+          <div class="mrow"><span class="mk">Customers</span><span class="mv">789</span></div>
+          <div class="mrow"><span class="mk">Products</span><span class="mv">2K</span></div>
+        </div>
+      </div>
+    </article>
+
+      <article class="dcard reveal">
+        <div class="dthumb"><img loading="lazy" src="assets/global-sales-hub.jpg" alt="Global Sales Performance Hub: order counts, tax, freight and total due, with quarterly totals and country breakdowns." loading="lazy" decoding="async" width="829" height="596"></div>
+        <div class="dinfo">
+        <div class="num">02</div>
+        <h3>Global Sales Performance Hub</h3>
+        <div class="meta">Power BI &middot; DAX</div>
+        <p>Multi-country orders by quarter, country and product category. The US carries 57.5% of revenue, and Q1 is the weakest quarter.</p>
+        <div class="m">
+          <div class="mrow"><span class="mk">Orders</span><span class="mv">31K</span></div>
+          <div class="mrow"><span class="mk">Line items</span><span class="mv">121K</span></div>
+          <div class="mrow"><span class="mk">Total due</span><span class="mv">123.22M</span></div>
+          <div class="mrow"><span class="mk">Tax</span><span class="mv">10.19M</span></div>
+          <div class="mrow"><span class="mk">Freight</span><span class="mv">3.18M</span></div>
+        </div>
+      </div>
+    </article>
+
+      <article class="dcard reveal">
+        <div class="dthumb"><img loading="lazy" src="assets/financial-income-expense.jpg" alt="Financial Income and Expense dashboard: total amount, income against expense by month, net income trend, expense categories and recipients." loading="lazy" decoding="async" width="888" height="635"></div>
+        <div class="dinfo">
+        <div class="num">03</div>
+        <h3>Financial Income &amp; Expense Dashboard</h3>
+        <div class="meta">Power BI</div>
+        <p>Monthly cash flow, expense categories, vendor distribution and net income across a year.</p>
+        <div class="m">
+          <div class="mrow"><span class="mk">Total amount</span><span class="mv">3.07M</span></div>
+          <div class="mrow"><span class="mk">Income</span><span class="mv">2.04M</span></div>
+          <div class="mrow"><span class="mk">Expense</span><span class="mv">1.03M</span></div>
+          <div class="mrow"><span class="mk">Net income</span><span class="mv">1.00M</span></div>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section id="training" class="wrap">
+    <div class="shead">
+      <h2>Practical training</h2>
+      <span class="lbl">Built and run myself</span>
+    </div>
+    <div class="train">
+      <div>
+        <p class="lede" style="margin-top:26px">Before anyone paid me to close a month, I built one and closed it myself. I invented a trading company, gave it a month of documents, and worked the whole cycle in Excel with no accounting software.</p>
+        <p class="lede">Chart of accounts, journal, general ledger, trial balance, inventory and cost of goods sold, income statement, balance sheet. Every document was one I wrote, and every total had to tie to the one before it.</p>
+        <p class="lede">The month closed with a net loss of 4,431 and a balance sheet that balanced at 252,612.75. The arithmetic was the easy part. What the exercise taught me was the order of things: a wrong classification in the journal surfaces three sheets later, and by then it looks like a different problem.</p>
+      </div>
+      <div class="panel">
+        <div class="phead">
+          <span class="lbl">The month</span>
+          <span class="tag">Excel</span>
+        </div>
+        <div class="prow"><span class="pk">Cycle worked</span><span class="pv">Full month</span></div>
+        <div class="prow"><span class="pk">Chart of accounts</span><span class="pv">11 accounts</span></div>
+        <div class="prow"><span class="pk">Net result</span><span class="pv">4,431 loss</span></div>
+        <div class="prow"><span class="pk">Balance sheet total</span><span class="pv">252,612.75</span></div>
+        <div class="prow"><span class="pk">Accounting software</span><span class="pv">None</span></div>
+        <div class="pfoot">Training I built and ran myself. Not employment.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="shead">
+      <h2>About</h2>
+      <span class="lbl">Sharqia, Egypt</span>
+    </div>
+    <div class="about">
+      <div>
+        <p class="lede" style="margin-top:26px">I studied accounting at Zagazig University, English section, and graduated in 2026 with honors. The degree taught me how a set of statements fits together. The data work taught me to test whether the numbers underneath them are any good.</p>
+        <p class="lede">Nine months in the Digital Egypt Pioneers data analysis track took me from cleaning a raw file to a dashboard someone can use. I am now on the applied AI track at Digital Egypt Builders, and I want to work where the two meet: accounting that can explain itself with data.</p>
+        <p class="lede">Alongside my studies I worked part time in inventory and cash control at an optical retailer, reconciling daily cash and auditing stock. For two years I also volunteered with Youth Leading Youth, training members and running events.</p>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <div class="edu">
+          <div class="line"><span>B.Com. in Accounting, English Section<br>Zagazig University</span><span class="yr">2022-2026</span></div>
+          <div class="line"><span>Graduated Excellent with Honors</span><span class="yr">2026</span></div>
+        </div>
+        <h3>Certificates</h3>
+        <ul class="certs">
+          <li><span>Fundamentals of Accounting</span><span>OpenLearn, 8 hrs</span></li>
+          <li><span>Excel, Beginner to Advanced</span><span>Udemy, 14.5 hrs</span></li>
+          <li><span>AI Career Essentials</span><span>ALX, 2024</span></li>
+          <li><span>Data Analysis</span><span>Digital Egypt Pioneers</span></li>
+          <li><span>Financial Literacy Program for Youth</span><span>Central Bank of Egypt</span></li>
+          <li><span>Future Employee for the Digital Era</span><span>CIB</span></li>
+          <li><span>Data Fundamentals</span><span>IBM SkillsBuild</span></li>
+          <li><span>Training of Trainers (TOT)</span><span>YLY, 25 hrs</span></li>
+          <li><span>Business English</span><span>AUC, 30 hrs</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="shead">
+      <h2>Contact</h2>
+      <span class="lbl">Open to offers</span>
+    </div>
+    <div class="contact">
+      <div>
+        <h3>Let's talk.</h3>
+        <p class="lede" style="margin-top:22px">I am looking for a junior accounting or finance role in Cairo or Sharqia. If you have one open, or want to talk through a dashboard, email is the fastest way to reach me.</p>
+        <a class="btn" href="Nesreen-Alaa-CV.pdf" download>Download CV (PDF)</a>
+      </div>
+      <div>
+        <div class="crow"><span class="k">Email</span><span class="v"><a href="mailto:nesreenalaa158@gmail.com">nesreenalaa158@gmail.com</a></span></div>
+        <div class="crow"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/nesreen-alaa123" target="_blank" rel="noopener">linkedin.com/in/nesreen-alaa123</a></span></div>
+        <div class="crow"><span class="k">Based in</span><span class="v">Sharqia, Egypt. Ready to relocate.</span></div>
+        <div class="crow"><span class="k">CV</span><span class="v"><a href="Nesreen-Alaa-CV.pdf" download>Nesreen-Alaa-CV.pdf</a></span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <span>&copy; 2026 Nesreen Alaa</span>
+      <span>nesreenalaa158@gmail.com &middot; Sharqia, Egypt</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function format(value, decimals, pad) {
+    var s = value.toFixed(decimals);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    s = parts.join(".");
+    if (pad > 0) {
+      var segs = s.split(".");
+      while (segs[0].length < pad) { segs[0] = "0" + segs[0]; }
+      s = segs.join(".");
+    }
+    return s;
+  }
+
+  var counters = [].slice.call(document.querySelectorAll(".bcell .v"));
+  counters.forEach(function (el) {
+    el.dataset.target = el.getAttribute("data-count") || "0";
+    el.dataset.decimals = el.getAttribute("data-decimals") || "0";
+    el.dataset.pad = el.getAttribute("data-pad") || "0";
+    el.dataset.prefix = el.getAttribute("data-prefix") || "";
+    el.dataset.suffix = el.getAttribute("data-suffix") || "";
+  });
+
+  function runCounter(el) {
+    var target = parseFloat(el.dataset.target) || 0;
+    var decimals = parseInt(el.dataset.decimals, 10) || 0;
+    var pad = parseInt(el.dataset.pad, 10) || 0;
+    var prefix = el.dataset.prefix;
+    var suffix = el.dataset.suffix;
+    var duration = 1100;
+    var start = null;
+
+    var settled = false;
+    function finish() {
+      if (settled) { return; }
+      settled = true;
+      el.textContent = prefix + format(target, decimals, pad) + suffix;
+    }
+    function step(now) {
+      if (settled) { return; }
+      if (start === null) { start = now; }
+      var progress = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = prefix + format(target * eased, decimals, pad) + suffix;
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        finish();
+      }
+    }
+    window.requestAnimationFrame(step);
+    window.setTimeout(finish, duration + 140);
+  }
+
+  var reveals = [].slice.call(document.querySelectorAll(".reveal, .shead"));
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+
+  var seen = new WeakSet();
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) { return; }
+      entry.target.classList.add("in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+
+  reveals.forEach(function (el) { observer.observe(el); });
+
+  var band = document.querySelector(".band");
+  if (band) {
+    var bandObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        [].slice.call(band.querySelectorAll(".bcell .v")).forEach(function (n) {
+          if (!seen.has(n)) { seen.add(n); runCounter(n); }
+        });
+        bandObserver.disconnect();
+      });
+    }, { threshold: 0.3 });
+    bandObserver.observe(band);
+  }
+})();
+</script>
+</body>
+</html>
