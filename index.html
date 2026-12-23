@@ -418,8 +418,79 @@ nav.top a:hover::before{transform:scaleX(.42)}
   .mount,.mount .frame img,.dthumb,.dthumb img,.btn{transition:none}
 }
 </style>
+<style id="vivid">
+/* ============ a livelier, warmer pass: colour up top ============ */
+:root{--sage:#5E7F63;--sage-2:#8FA9A0;--amber:#C6964A}
+
+/* thin scroll progress line */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:90;background:linear-gradient(90deg,var(--terracotta),var(--brass));pointer-events:none}
+
+/* hero: two slow colour washes drifting behind the name */
+.hero{position:relative;isolation:isolate}
+
+
+/* eyebrow: terracotta with a live dot and a two-colour rule */
+.hero .lbl{color:var(--terracotta-ink)}
+.hero .lbl::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--terracotta);margin-right:9px;vertical-align:1px;box-shadow:0 0 0 0 rgba(180,85,45,.4);animation:dotPulse 3.6s ease-out infinite}
+.hero .lbl::after{background:linear-gradient(90deg,var(--terracotta),rgba(198,150,74,.6) 52%,rgba(154,122,74,0));animation-delay:.5s}
+@keyframes dotPulse{0%{box-shadow:0 0 0 0 rgba(180,85,45,.34)}65%{box-shadow:0 0 0 8px rgba(180,85,45,0)}100%{box-shadow:0 0 0 0 rgba(180,85,45,0)}}
+
+/* the surname gets a hand-drawn brass swipe */
+.hero h1 span:last-child{position:relative;display:inline-block}
+.hero h1 span:last-child::after{content:"";position:absolute;left:.01em;right:.06em;bottom:.03em;height:.048em;border-radius:2px;background:linear-gradient(90deg,rgba(180,85,45,.85) 0%,rgba(180,85,45,.55) 45%,rgba(198,150,74,.4) 100%);transform:scaleX(0);transform-origin:0 50%;animation:nameSwipe 1.05s .8s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes nameSwipe{to{transform:scaleX(1)}}
+
+/* the tagline's marker sits warmer in the hero */
+.tagline .proof::after{background:linear-gradient(90deg,rgba(198,150,74,.26),rgba(180,85,45,.3))}
+
+/* the now-block becomes a tinted card with a colour legend */
+.hero .now{position:relative;background:linear-gradient(180deg,rgba(255,251,244,.78),rgba(241,231,218,.52));border:1px solid var(--rule2);border-radius:3px;padding:2px 20px}
+.hero .now::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,var(--brass),var(--terracotta) 58%,var(--sage-2))}
+.hero .now .nrow:last-child{border-bottom:0}
+.hero .now .nrow .k{display:inline-flex;align-items:center;gap:8px}
+.hero .now .nrow .k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass);flex:0 0 auto}
+.hero .now .nrow:nth-child(2) .k::before{background:var(--terracotta)}
+.hero .now .nrow:nth-child(3) .k::before{background:var(--slate)}
+.hero .now .nrow:nth-child(4) .k::before{background:var(--sage);box-shadow:0 0 0 0 rgba(94,127,99,.45);animation:dotPulseSage 3s ease-out infinite}
+@keyframes dotPulseSage{0%{box-shadow:0 0 0 0 rgba(94,127,99,.4)}65%{box-shadow:0 0 0 7px rgba(94,127,99,0)}100%{box-shadow:0 0 0 0 rgba(94,127,99,0)}}
+
+/* long labels like AVAILABILITY need their own column width */
+.hero .nrow,.contact .crow{grid-template-columns:max-content 1fr;column-gap:20px}
+
+/* the dark band: a colour edge and a warm glow inside */
+
+
+/* a few accents further down so the colour does not stop at the fold */
+.cs .gutter span,.dcard .num{color:var(--terracotta-ink)}
+.shead::after{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 58%,rgba(154,122,74,.5))}
+.phead .tag{color:var(--terracotta-ink)}
+
+/* hero entrance */
+.js .hero .lbl,.js .hero h1 span,.js .hero .tagline,.js .hero .lead,.js .hero .stampwrap,.js .hero .now{opacity:0;transform:translateY(16px);transition:opacity .95s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1)}
+.js .hero .lbl{transition-delay:.04s}
+.js .hero h1 span:nth-child(1){transition-delay:.12s}
+.js .hero h1 span:nth-child(2){transition-delay:.2s}
+.js .hero .tagline{transition-delay:.3s}
+.js .hero .lead{transition-delay:.38s}
+.js .hero .stampwrap{transition-delay:.26s}
+.js .hero .now{transition-delay:.34s}
+.js .hero.in .lbl,.js .hero.in h1 span,.js .hero.in .tagline,.js .hero.in .lead,.js .hero.in .stampwrap,.js .hero.in .now{opacity:1;transform:none}
+
+
+@media (max-width:600px){
+  .now{padding:2px 16px}
+  .hero h1 span:last-child::after{height:.06em}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .lbl::before,.hero .now .nrow:nth-child(4) .k::before{animation:none}
+  .hero h1 span:last-child::after{animation:none;transform:scaleX(1)}
+  .js .hero .lbl,.js .hero h1 span,.js .hero .tagline,.js .hero .lead,.js .hero .stampwrap,.js .hero .now{opacity:1;transform:none;transition:none}
+}
+</style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap">
     <div class="hdr">
@@ -446,7 +517,7 @@ nav.top a:hover::before{transform:scaleX(.42)}
     <div>
       <div class="lbl">Accounting &middot; Data &middot; Analytics</div>
       <h1><span>Nesreen</span><span>Alaa</span></h1>
-      <p class="tagline">I keep the books, then build the model that reads them.</p>
+      <p class="tagline">I keep the books, then build the model that <span class="proof">reads them</span>.</p>
       <p class="lead">Accounting graduate, B.Com with Excellent and Honors. I work across finance and data analytics, and I like the part where a number has to be defended.</p>
     </div>
     <div class="heroside">
@@ -466,8 +537,9 @@ nav.top a:hover::before{transform:scaleX(.42)}
       </div>
       <div class="now">
         <div class="nrow"><span class="k">Currently</span><span class="v">Applied AI track, Digital Egypt Builders</span></div>
-        <div class="nrow"><span class="k">Open to</span><span class="v">Junior accounting and finance roles, Cairo</span></div>
-        <div class="nrow"><span class="k">Based in</span><span class="v">Cairo, Egypt. Ready to relocate.</span></div>
+        <div class="nrow"><span class="k">Open to</span><span class="v">Junior accounting and finance roles, Egypt</span></div>
+        <div class="nrow"><span class="k">Based in</span><span class="v">Egypt</span></div>
+        <div class="nrow"><span class="k">Availability</span><span class="v">On-site or remote opportunities</span></div>
       </div>
     </div>
   </section>
@@ -556,7 +628,7 @@ nav.top a:hover::before{transform:scaleX(.42)}
       <h2>Selected work</h2>
       <span class="lbl">Self-directed</span>
     </div>
-    <p class="lede">Three Power BI reports built after the Digital Egypt Pioneers track, each one from raw data to a finished report, plus a full accounting month worked by hand in Excel. I set the question, cleaned the data, wrote the measures, and decided what the numbers were telling me.</p>
+    <p class="lede">Three Power BI reports built after the Digital Egypt Pioneers track, each one from raw data to a finished report. I set the question, cleaned the data, wrote the measures, and decided what the numbers were telling me.</p>
 
     <article class="cs reveal">
       <div class="gutter"><span>01</span></div>
@@ -620,20 +692,7 @@ nav.top a:hover::before{transform:scaleX(.42)}
       </div>
     </article>
 
-    <article class="cs reveal">
-      <div class="gutter"><span>04</span></div>
-      <div class="body">
-        <h3>Accounting Month-End, by hand (self-directed)</h3>
-        <div class="meta">Excel &middot; Chart of accounts &middot; Journal to statements</div>
-        <div class="rows">
-          <div class="r"><b>1</b><span>Built a <strong>chart of accounts</strong> with a coded structure, then journalised a month of a trading and distribution company's paperwork in <strong>double entry</strong>: sales and purchase invoices, cash and bank receipts, transfer notices, and an electricity bill.</span></div>
-          <div class="r"><b>2</b><span>Posted the journal to the <strong>general ledger</strong> and drew a <strong>trial balance</strong> that balanced, with every account traced back to the document behind it.</span></div>
-          <div class="r"><b>3</b><span>Carried the month through to the <strong>income statement</strong> and <strong>balance sheet</strong>: <strong>cost of goods sold of 17,878</strong> from an item-by-item ending inventory, and an adjusting entry to bring inventory to its counted value.</span></div>
-          <div class="r"><b>4</b><span>Closed with <strong>11 accounts</strong>, a balance sheet balanced at <strong class="proof">252,612.75</strong> and a <strong>net loss of 4,431</strong>, after reconciling the bank ledger to the bank's own transfer notice.</span></div>
-        </div>
-        <p class="fineprint">A self-directed simulation, not employment: the company, its documents and its manager are invented for practice. No accounting software either. The workbook is built from scratch, with lookups that pull each account code and name, controls that stop a mistyped code, and a bank reconciliation that has to agree to the statement.</p>
-      </div>
-    </article>
+    
   </section>
 
   <section id="depi" class="wrap">
@@ -705,6 +764,7 @@ nav.top a:hover::before{transform:scaleX(.42)}
         <p class="lede" style="margin-top:26px">Before anyone paid me to close a month, I built one and closed it myself. I invented a trading company, gave it a month of documents, and worked the whole cycle in Excel with no accounting software.</p>
         <p class="lede">Chart of accounts, journal, general ledger, trial balance, inventory and cost of goods sold, income statement, balance sheet. Every document was one I wrote, and every total had to tie to the one before it.</p>
         <p class="lede">The month closed with a net loss of <strong class="proof">4,431</strong> and a balance sheet that balanced at <strong class="proof">252,612.75</strong>. The arithmetic was the easy part. What the exercise taught me was the order of things: a wrong classification in the journal surfaces three sheets later, and by then it looks like a different problem.</p>
+        <p class="lede">The first month is closed. I am still working through the simulation: the next month's documents are the next step, and the point is to run the same cycle again with less checking each time.</p>
       </div>
       <div class="panel">
         <div class="phead">
@@ -715,7 +775,7 @@ nav.top a:hover::before{transform:scaleX(.42)}
         <div class="prow"><span class="pk">Chart of accounts</span><span class="pv">11 accounts</span></div>
         <div class="prow"><span class="pk">Net result</span><span class="pv">4,431 loss</span></div>
         <div class="prow"><span class="pk">Balance sheet total</span><span class="pv">252,612.75</span></div>
-        <div class="prow"><span class="pk">Accounting software</span><span class="pv">None</span></div>
+        
         <div class="pfoot">Training I built and ran myself. Not employment.</div>
       </div>
     </div>
@@ -731,13 +791,14 @@ nav.top a:hover::before{transform:scaleX(.42)}
     <div class="contact">
       <div>
         <h3>Let's talk.</h3>
-        <p class="lede" style="margin-top:22px">I am looking for a junior accounting or finance role in Cairo. If you have one open, or want to talk through a dashboard, email is the fastest way to reach me.</p>
+        <p class="lede" style="margin-top:22px">I am looking for a junior accounting or finance role in Egypt, on-site or remote. If you have one open, or want to talk through a dashboard, email is the fastest way to reach me.</p>
         <a class="btn" href="Nesreen-Alaa-CV.pdf" download>Download CV (PDF)</a>
       </div>
       <div>
         <div class="crow"><span class="k">Email</span><span class="v"><a href="mailto:nesreenalaa158@gmail.com">nesreenalaa158@gmail.com</a></span></div>
         <div class="crow"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/nesreen-alaa123" target="_blank" rel="noopener">linkedin.com/in/nesreen-alaa123</a></span></div>
-        <div class="crow"><span class="k">Based in</span><span class="v">Cairo, Egypt. Ready to relocate.</span></div>
+        <div class="crow"><span class="k">Based in</span><span class="v">Egypt</span></div>
+        <div class="crow"><span class="k">Availability</span><span class="v">On-site or remote opportunities</span></div>
         <div class="crow"><span class="k">CV</span><span class="v"><a href="Nesreen-Alaa-CV.pdf" download>Nesreen-Alaa-CV.pdf</a></span></div>
       </div>
     </div>
@@ -947,6 +1008,38 @@ nav.top a:hover::before{transform:scaleX(.42)}
         ticking = false;
       });
     }, { passive: true });
+  }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var hero = document.querySelector(".hero");
+  function showHero() { if (hero) { hero.classList.add("in"); } }
+  try {
+    if (hero) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { showHero(); }
+      else { window.requestAnimationFrame(function () { window.setTimeout(showHero, 40); }); }
+    }
+  } catch (e) { showHero(); }
+  window.setTimeout(showHero, 2600);
+
+  var bar = document.getElementById("progress");
+  if (bar) {
+    var queued = false;
+    function upd() {
+      var h = document.documentElement;
+      var max = (h.scrollHeight - h.clientHeight) || 1;
+      var y = window.pageYOffset || h.scrollTop || 0;
+      var p = Math.min(1, Math.max(0, y / max));
+      bar.style.width = (p * 100).toFixed(2) + "%";
+      queued = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!queued) { queued = true; window.requestAnimationFrame(upd); }
+    }, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
   }
 })();
 </script>
