@@ -360,6 +360,64 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
 @media (prefers-reduced-motion:reduce){.tick .tv::after{transition:none;transform:scaleX(1)}}
 </style>
 
+<style id="motion2">
+/* current chip in the about timeline */
+.tln{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nowchip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#6E5329;background:rgba(154,122,74,.13);border:1px solid rgba(154,122,74,.42);padding:3px 9px 3px 8px;border-radius:999px;font-weight:500;line-height:1.5}
+.nowchip .pulse{width:6px;height:6px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 0 rgba(154,122,74,.5);animation:pulseDot 2.6s ease-out infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(154,122,74,.45)}70%{box-shadow:0 0 0 7px rgba(154,122,74,0)}100%{box-shadow:0 0 0 0 rgba(154,122,74,0)}}
+
+/* small print under the simulation */
+.fineprint{margin-top:26px;max-width:var(--measure);font-family:var(--mono);font-size:12.5px;line-height:1.85;letter-spacing:.01em;color:var(--ink3);border-left:2px solid rgba(154,122,74,.5);padding:2px 0 2px 16px}
+
+/* nav: sliding indicator for the section in view */
+nav.top a{position:relative}
+nav.top a::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:50% 50%;transition:transform .38s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+nav.top a.active::before{transform:scaleX(1)}
+nav.top a.active{border-bottom-color:transparent}
+nav.top a:hover::before{transform:scaleX(.42)}
+
+/* hero: brass rule draws in under the eyebrow */
+.hero .lbl{position:relative;padding-bottom:15px}
+.hero .lbl::after{content:"";position:absolute;left:0;bottom:0;width:100%;max-width:260px;height:1px;background:linear-gradient(90deg,var(--brass),rgba(154,122,74,0));transform:scaleX(0);transform-origin:0 50%;animation:heroRule 1.15s .1s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes heroRule{to{transform:scaleX(1)}}
+.stampwrap{will-change:transform}
+
+/* staggered rows inside each case study */
+.js .rows .r{opacity:0;transform:translateY(10px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+.js .cs.in .rows .r{opacity:1;transform:none}
+.rows .r:nth-child(1){--d:.05s}
+.rows .r:nth-child(2){--d:.13s}
+.rows .r:nth-child(3){--d:.21s}
+.rows .r:nth-child(4){--d:.29s}
+.rows .r:nth-child(5){--d:.37s}
+.js .fineprint{opacity:0;transform:translateY(8px);transition:opacity .7s cubic-bezier(.22,.61,.36,1) .34s,transform .7s cubic-bezier(.22,.61,.36,1) .34s}
+.js .cs.in .fineprint{opacity:1;transform:none}
+
+/* hover: lift and a slow zoom on the evidence */
+@media (hover:hover) and (pointer:fine){
+  .cs{transition:background .45s ease}
+  .cs:hover{background:rgba(180,85,45,.028)}
+  .mount{transition:transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .55s ease}
+  .cs:hover .mount{transform:translateY(-4px);box-shadow:0 28px 52px -42px rgba(16,35,28,.6)}
+  .mount .frame img{transition:transform .95s cubic-bezier(.22,.61,.36,1)}
+  .cs:hover .mount .frame img{transform:scale(1.025)}
+  .dthumb{overflow:hidden;transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease}
+  .dcard:hover .dthumb{transform:translateY(-4px);box-shadow:0 24px 46px -40px rgba(16,35,28,.65)}
+  .dthumb img{transition:transform .95s cubic-bezier(.22,.61,.36,1)}
+  .dcard:hover .dthumb img{transform:scale(1.025)}
+  .btn:hover{transform:translateY(-1px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .nowchip .pulse{animation:none;box-shadow:none}
+  .hero .lbl::after{animation:none;transform:scaleX(1)}
+  .js .rows .r,.js .fineprint{opacity:1;transform:none;transition:none}
+  nav.top a::before,.btn{transition:none}
+  .cs:hover .mount,.cs:hover .mount .frame img,.dcard:hover .dthumb,.dcard:hover .dthumb img,.btn:hover{transform:none}
+  .mount,.mount .frame img,.dthumb,.dthumb img,.btn{transition:none}
+}
+</style>
 </head>
 <body>
 <header class="site">
@@ -408,8 +466,8 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
       </div>
       <div class="now">
         <div class="nrow"><span class="k">Currently</span><span class="v">Applied AI track, Digital Egypt Builders</span></div>
-        <div class="nrow"><span class="k">Open to</span><span class="v">Junior accounting and finance roles, Cairo or Sharqia</span></div>
-        <div class="nrow"><span class="k">Based in</span><span class="v">Sharqia, Egypt. Ready to relocate.</span></div>
+        <div class="nrow"><span class="k">Open to</span><span class="v">Junior accounting and finance roles, Cairo</span></div>
+        <div class="nrow"><span class="k">Based in</span><span class="v">Cairo, Egypt. Ready to relocate.</span></div>
       </div>
     </div>
   </section>
@@ -417,11 +475,11 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
   <div class="band">
     <div class="bandin bandrow">
       <div class="tick">
-        <div class="item"><span class="tv">9</span><span class="tk">Certificates</span></div>
-        <div class="item"><span class="tv">6</span><span class="tk">Power BI reports</span></div>
-        <div class="item"><span class="tv">77.5</span><span class="tk">Hours of training</span></div>
-        <div class="item"><span class="tv">2</span><span class="tk">National programs</span></div>
-        <div class="item"><span class="tv">1</span><span class="tk">Month closed by hand</span></div>
+        <div class="item"><span class="tv" data-count="9">9</span><span class="tk">Certificates</span></div>
+        <div class="item"><span class="tv" data-count="6">6</span><span class="tk">Power BI reports</span></div>
+        <div class="item"><span class="tv" data-count="77.5" data-decimals="1">77.5</span><span class="tk">Hours of training</span></div>
+        <div class="item"><span class="tv" data-count="2">2</span><span class="tk">National programs</span></div>
+        <div class="item"><span class="tv" data-count="1">1</span><span class="tk">Month closed by hand</span></div>
       </div>
     </div>
   </div>
@@ -429,7 +487,7 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
   <div class="washband">
     <div class="wrap">
       <section id="about" class="wrap">
-          <div class="shead">
+          <div class="shead reveal">
             <h2>About</h2>
           </div>
           <p class="tllead">One thread through all of it: I learned to check a number before I trust it.</p>
@@ -438,13 +496,13 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
               <div class="tlk"><span class="tln">Zagazig University</span><span class="tly">2022-2026</span></div>
               <div class="tlv">B.Com. in Accounting, English section, graduated with honors. The degree taught me how a set of statements fits together.</div>
             </div>
+            <div class="tl now">
+              <div class="tlk"><span class="tln">Digital Egypt Builders<span class="nowchip"><i class="pulse" aria-hidden="true"></i>Currently</span></span><span class="tly">Applied AI</span></div>
+              <div class="tlv">The track I am on now, working where the two meet: accounting that can explain itself with data.</div>
+            </div>
             <div class="tl">
               <div class="tlk"><span class="tln">Digital Egypt Pioneers</span><span class="tly">Data analysis</span></div>
               <div class="tlv">Nine months from a raw file to a dashboard someone can use. This is where I learned to test whether the numbers under a statement are any good.</div>
-            </div>
-            <div class="tl now">
-              <div class="tlk"><span class="tln">Digital Egypt Builders</span><span class="tly">Applied AI, current</span></div>
-              <div class="tlv">The track I am on now, working where the two meet: accounting that can explain itself with data.</div>
             </div>
             <div class="tl">
               <div class="tlk"><span class="tln">Youth Leading Youth</span><span class="tly">2024-2026</span></div>
@@ -498,7 +556,7 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
       <h2>Selected work</h2>
       <span class="lbl">Self-directed</span>
     </div>
-    <p class="lede">Three projects I built after the Digital Egypt Pioneers track, each one from raw data to a finished report. I set the question, cleaned the data, wrote the measures, and decided what the numbers were telling me.</p>
+    <p class="lede">Three Power BI reports built after the Digital Egypt Pioneers track, each one from raw data to a finished report, plus a full accounting month worked by hand in Excel. I set the question, cleaned the data, wrote the measures, and decided what the numbers were telling me.</p>
 
     <article class="cs reveal">
       <div class="gutter"><span>01</span></div>
@@ -561,10 +619,25 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
         </figure>
       </div>
     </article>
+
+    <article class="cs reveal">
+      <div class="gutter"><span>04</span></div>
+      <div class="body">
+        <h3>Accounting Month-End, by hand (self-directed)</h3>
+        <div class="meta">Excel &middot; Chart of accounts &middot; Journal to statements</div>
+        <div class="rows">
+          <div class="r"><b>1</b><span>Built a <strong>chart of accounts</strong> with a coded structure, then journalised a month of a trading and distribution company's paperwork in <strong>double entry</strong>: sales and purchase invoices, cash and bank receipts, transfer notices, and an electricity bill.</span></div>
+          <div class="r"><b>2</b><span>Posted the journal to the <strong>general ledger</strong> and drew a <strong>trial balance</strong> that balanced, with every account traced back to the document behind it.</span></div>
+          <div class="r"><b>3</b><span>Carried the month through to the <strong>income statement</strong> and <strong>balance sheet</strong>: <strong>cost of goods sold of 17,878</strong> from an item-by-item ending inventory, and an adjusting entry to bring inventory to its counted value.</span></div>
+          <div class="r"><b>4</b><span>Closed with <strong>11 accounts</strong>, a balance sheet balanced at <strong class="proof">252,612.75</strong> and a <strong>net loss of 4,431</strong>, after reconciling the bank ledger to the bank's own transfer notice.</span></div>
+        </div>
+        <p class="fineprint">A self-directed simulation, not employment: the company, its documents and its manager are invented for practice. No accounting software either. The workbook is built from scratch, with lookups that pull each account code and name, controls that stop a mistyped code, and a bank reconciliation that has to agree to the statement.</p>
+      </div>
+    </article>
   </section>
 
   <section id="depi" class="wrap">
-    <div class="shead">
+    <div class="shead reveal">
       <h2>Digital Egypt Pioneers</h2>
       <span class="lbl">Data analysis track</span>
     </div>
@@ -623,7 +696,7 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
   </section>
 
   <section id="training" class="wrap">
-    <div class="shead">
+    <div class="shead reveal">
       <h2>Practical training</h2>
       <span class="lbl">Built and run myself</span>
     </div>
@@ -651,20 +724,20 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
   
 
   <section id="contact" class="wrap">
-    <div class="shead">
+    <div class="shead reveal">
       <h2>Contact</h2>
       <span class="lbl">Open to offers</span>
     </div>
     <div class="contact">
       <div>
         <h3>Let's talk.</h3>
-        <p class="lede" style="margin-top:22px">I am looking for a junior accounting or finance role in Cairo or Sharqia. If you have one open, or want to talk through a dashboard, email is the fastest way to reach me.</p>
+        <p class="lede" style="margin-top:22px">I am looking for a junior accounting or finance role in Cairo. If you have one open, or want to talk through a dashboard, email is the fastest way to reach me.</p>
         <a class="btn" href="Nesreen-Alaa-CV.pdf" download>Download CV (PDF)</a>
       </div>
       <div>
         <div class="crow"><span class="k">Email</span><span class="v"><a href="mailto:nesreenalaa158@gmail.com">nesreenalaa158@gmail.com</a></span></div>
         <div class="crow"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/nesreen-alaa123" target="_blank" rel="noopener">linkedin.com/in/nesreen-alaa123</a></span></div>
-        <div class="crow"><span class="k">Based in</span><span class="v">Sharqia, Egypt. Ready to relocate.</span></div>
+        <div class="crow"><span class="k">Based in</span><span class="v">Cairo, Egypt. Ready to relocate.</span></div>
         <div class="crow"><span class="k">CV</span><span class="v"><a href="Nesreen-Alaa-CV.pdf" download>Nesreen-Alaa-CV.pdf</a></span></div>
       </div>
     </div>
@@ -699,7 +772,7 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
     return s;
   }
 
-  var counters = [].slice.call(document.querySelectorAll(".bcell .v"));
+  var counters = [].slice.call(document.querySelectorAll(".tick .tv"));
   counters.forEach(function (el) {
     el.dataset.target = el.getAttribute("data-count") || "0";
     el.dataset.decimals = el.getAttribute("data-decimals") || "0";
@@ -763,7 +836,7 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
     var bandObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) { return; }
-        [].slice.call(band.querySelectorAll(".bcell .v")).forEach(function (n) {
+        [].slice.call(band.querySelectorAll(".tick .tv")).forEach(function (n) {
           if (!seen.has(n)) { seen.add(n); runCounter(n); }
         });
         band.classList.add("in");
@@ -844,6 +917,37 @@ nav.top a.active{color:var(--ink);border-bottom-color:var(--brass)}
     el.style.setProperty("--i", idx);
     io.observe(el);
   });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function showAll() {
+    [].slice.call(document.querySelectorAll(".reveal,.shead,.rows .r,.fineprint")).forEach(function (el) {
+      el.classList.add("in");
+    });
+  }
+  window.setTimeout(showAll, 3200);
+
+  if (reduce) { return; }
+
+  var stamp = document.querySelector(".stampwrap");
+  if (stamp) {
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) { return; }
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        if (y < 900) {
+          stamp.style.transform = "translate3d(0," + (y * 0.045).toFixed(2) + "px,0)";
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 })();
 </script>
 </body>
